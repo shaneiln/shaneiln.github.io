@@ -28,13 +28,15 @@ html{scroll-behavior:smooth}
 .info{display:grid;place-items:center;min-height:60vh;min-height:60dvh;padding:2rem 1rem}
 /* short fades: top block on load, the button as you scroll to it */
 @keyframes in{from{opacity:0;transform:translateY(8px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
-.date{animation:in .8s ease-out both}
-.names{animation:in 1.2s ease-out .1s both}
-.tag{animation:in .8s ease-out .7s both}
+@keyframes drop{0%{opacity:0;transform:translateY(-70vh)}18%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes rise{0%{opacity:0;transform:translateY(70vh)}18%{opacity:1}100%{opacity:1;transform:none}}
+.names{animation:drop 1.5s cubic-bezier(.3,1.25,.45,1) .2s both}
+.tag{animation:in .9s ease-out 1.5s both}
+.date{animation:rise 1.5s cubic-bezier(.25,.9,.35,1.1) 1.1s both}
 .art{animation:in 1s ease-out .9s both}
 .arrow{animation:in .8s ease-out 1.2s both}
 @keyframes pop{0%{opacity:0;transform:translateY(14px) scale(.9);filter:blur(4px)}60%{opacity:1;filter:none}100%{opacity:1;transform:none;filter:none}}
-.enter{animation:pop 1s cubic-bezier(.22,1.2,.36,1) 1.5s both}
+.enter{animation:pop 1s cubic-bezier(.22,1.2,.36,1) 2.8s both}
 .js .reveal{opacity:0;transform:translateY(8px);transition:opacity .8s ease,transform .8s ease}
 .js .reveal.show{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.date,.names,.tag,.art,.arrow,.arrow svg,.enter{animation:none}.js .reveal{opacity:1;transform:none;transition:none}}
@@ -111,3 +113,16 @@ textarea{min-height:6rem}
 .faq .answer p{margin:.5rem 0}
 .faq ol{list-style:decimal;padding-left:1.6rem;margin:.9rem 0}
 .faq li{margin:.45rem 0}
+
+/* colour blocks on the guest details page */
+.page.top{padding-bottom:3rem}
+.band .page{padding:4.5rem 1.5rem}
+.band .page>h2:first-child{margin-top:0}
+.band.dark{background:var(--text);color:var(--cream)}
+.band.dark h2,.band.dark h3{color:var(--cream)}
+.band.dark a:not(.btn){color:var(--cream);text-decoration-thickness:1.5px;text-underline-offset:.2em}
+.band.dark a:not(.btn):hover{opacity:.75}
+.band.dark .btn{background:var(--cream);color:var(--text)}
+.band.dark .btn:hover{background:var(--red);color:var(--cream)}
+.band.dark .todo{background:rgba(255,251,240,.2)}
+.band.dark :focus-visible{outline-color:var(--cream)}
