@@ -3,7 +3,7 @@
 <title>Marta &amp; Shaneil · Wedding details</title>
 <script>document.documentElement.classList.add("js")</script>
 <link rel="preload" href="../fonts/ADayWithoutSun.ttf" as="font" type="font/ttf" crossorigin><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Antonio:wght@200&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../style.css?v=19"></head>
+<link rel="stylesheet" href="../style.css?v=21"></head>
 <body><div class="page center top">
 <header><a class="back" href="../">Back</a>
 <h1 class="names">Marta<span class="amp">&amp;</span>Shaneil</h1>
@@ -40,7 +40,8 @@
 <ol class="timeline">
 <!-- To add artwork to a stage, put <img class="tl-art" src="../images/schedule/NAME.svg" alt=""> straight after the tl-dot span of that stage -->
 <li class="tl-item"><span class="tl-dot" aria-hidden="true"></span>
-<p class="time">3.30pm onwards</p>
+<img class="tl-art welcome" src="../images/schedule/welcome.svg?v=1" alt="" width="263" height="172">
+<p class="time">From 3.30pm</p>
 <h3>Guests arrive</h3>
 <p class="desc">Guest arrival. Please be seated by 4pm.</p></li>
 <li class="tl-item"><span class="tl-dot" aria-hidden="true"></span>
@@ -59,6 +60,7 @@
 <h3>Dinner and reception</h3>
 <p class="desc">A laid-back dinner with shared plates, as we have a few speeches and acknowledgements.</p></li>
 <li class="tl-item"><span class="tl-dot" aria-hidden="true"></span>
+<img class="tl-art dance" src="../images/schedule/dance.svg?v=1" alt="" width="174" height="186">
 <p class="time">8.30pm</p>
 <h3>Dancing and open bar</h3>
 <p class="desc">Let’s end the night with music and a little dancing.</p></li>
@@ -102,6 +104,7 @@
 <section class="band dark"><div class="page center">
 <h2>Any further questions</h2>
 <p>Contact <span class="todo">name and email or phone TBC</span></p>
+<img class="rsvp-art reveal" src="../images/rsvp.svg?v=1" alt="" width="168" height="135">
 <p><a class="btn" href="../rsvp/">RSVP</a></p>
 </div></section>
 </main>
@@ -130,7 +133,7 @@ function drawLine(){
   const r=it.getBoundingClientRect();
   if(still||trigger>=r.top+7)it.classList.add("show");
   if(i<items.length-1){
-   const end=r.bottom-.5*rem,start=end-3.4*rem;
+   const end=r.bottom-.75*rem,start=end-7*rem;
    const p=still?1:Math.min(1,Math.max(0,(trigger-start)/(end-start)));
    if(p>(+it.dataset.p||0)){it.dataset.p=p;it.style.setProperty("--p",p)}
   }

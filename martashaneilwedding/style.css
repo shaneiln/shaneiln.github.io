@@ -65,11 +65,12 @@ textarea{min-height:6rem}
 
 /* schedule: centred stages joined by a dotted line that draws as you scroll */
 .timeline{list-style:none;margin:2.5rem 0 0;padding:0}
-.tl-item{position:relative;display:flex;flex-direction:column;align-items:center;padding-bottom:4.4rem}
+.tl-item{position:relative;display:flex;flex-direction:column;align-items:center;padding-bottom:8.5rem}
 .tl-item:last-child{padding-bottom:0}
 .tl-dot{flex:none;width:14px;height:14px;margin-bottom:1.3rem;border-radius:50%;background:var(--red)}
-.tl-item:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:.5rem;height:3.4rem;width:0;margin-left:-1.5px;border-left:3px dotted var(--red)}
+.tl-item:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:.75rem;height:7rem;width:0;margin-left:-1.5px;border-left:3px dotted var(--red)}
 .timeline .time{margin:0;font-size:1.15rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.timeline .time::before,.timeline .time::after{content:"";display:inline-block;width:1.6rem;height:4px;margin:0 .9rem;border-radius:3px;background:var(--red);vertical-align:middle}
 .timeline h3{margin:.45rem 0 .6rem;font-size:2.1rem;line-height:1.05;letter-spacing:.06em;text-wrap:balance}
 .timeline .desc{max-width:26rem;margin:0 auto;font-size:1.15rem;line-height:1.65;letter-spacing:.02em;text-wrap:balance}
 .js .tl-item>:not(.tl-dot){opacity:0;transform:translateY(10px);transition:opacity .7s ease .1s,transform .7s ease .1s}
@@ -89,6 +90,9 @@ textarea{min-height:6rem}
 
 .tl-art{display:block;margin:0 auto .8rem;width:min(100%,230px);height:auto}
 .tl-art.tall{width:min(70%,150px)}
+.tl-art.dance{width:min(62%,170px)}
+.rsvp-art{display:block;width:min(52%,150px);height:auto;margin:1.8rem auto 0}
+.rsvp-art.reveal{transition:opacity 1.4s ease,transform 1.4s ease}
 .venue-art{display:block;margin:0 auto 1.6rem;width:min(100%,480px);height:auto}
 
 /* FAQ: question in the heading font, answer drops down in the body font */
