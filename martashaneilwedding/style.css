@@ -22,7 +22,7 @@ html{scroll-behavior:smooth}
 .hero{position:relative;display:flex;flex-direction:column;align-items:center;min-height:100vh;min-height:100dvh;padding:clamp(1.5rem,5vh,3rem) 1rem clamp(1.5rem,5vh,3rem);overflow:hidden}
 .hero-inner{position:relative;z-index:2;flex:1;display:grid;align-content:center;gap:var(--gap);justify-items:center;text-align:center}
 .date{margin:0;font-size:clamp(.95rem,2.4vw,1.3rem);letter-spacing:.3em;line-height:1}
-.names{display:flex;align-items:center;justify-content:center;margin:0;font-family:var(--head);font-weight:400;font-size:clamp(2rem,8vw,6rem);text-transform:uppercase;white-space:nowrap;letter-spacing:.02em;line-height:1}
+.names{display:flex;align-items:center;justify-content:center;margin:0;font-family:var(--head);font-weight:400;font-size:clamp(2rem,8vw,6rem);text-transform:uppercase;white-space:nowrap;letter-spacing:.02em;line-height:1;color:var(--red)}
 .names .amp{font-family:var(--head);font-weight:400;font-size:.8em;margin:0 .5em;letter-spacing:0;line-height:1;color:var(--red)}
 .tag{margin:0;max-width:26em;font-size:clamp(.8rem,2.1vw,1rem);text-transform:uppercase;letter-spacing:.22em;line-height:1.7;text-wrap:balance}
 .arrow a{display:block;padding:.4rem .6rem .7rem;border-radius:999px}
@@ -44,7 +44,7 @@ html{scroll-behavior:smooth}
 .enter{animation:pop 1s cubic-bezier(.22,1.2,.36,1) 2.8s backwards}
 .js .reveal{opacity:0;transform:translateY(8px);transition:opacity .8s ease,transform .8s ease}
 .js .reveal.show{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.date,.names,.tag,.art,.arrow,.arrow svg,.enter,.photo{animation:none}.js .reveal{opacity:1;transform:none;transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.date,.names,.tag,.art,.arrow,.arrow svg,.enter,.photo,.fold-art img,.rsvp-art{animation:none!important}.js .reveal{opacity:1;transform:none;transition:none}}
 
 /* inner pages */
 .page{max-width:40rem;margin:0 auto;padding:3rem 1.5rem 5rem}
@@ -87,6 +87,9 @@ textarea{min-height:6rem}
 
 .fold{min-height:calc(100vh - 17rem);min-height:calc(100dvh - 17rem);display:flex;flex-direction:column;align-items:center;justify-content:space-between}
 .fold .arrow{animation:in .8s ease-out .6s both}
+.fold-art{flex:1 1 0;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;padding:1.2rem 0}
+.fold-art img{display:block;height:100%;width:auto;max-width:70%;object-fit:contain;animation:flower-rise 1.7s cubic-bezier(.3,1.15,.45,1) .5s backwards}
+@keyframes flower-rise{0%{opacity:0;transform:translateY(160px)}25%{opacity:1}100%{opacity:1;transform:none}}
 .venue-art.reveal{transition:opacity 1.4s ease,transform 1.4s ease}
 .where p{margin:.2rem 0}
 .where .lead{margin-top:1.4rem}
@@ -97,13 +100,17 @@ textarea{min-height:6rem}
 .tl-art.dance{width:min(62%,170px)}
 .rsvp-art{display:block;width:min(52%,150px);height:auto;margin:1.8rem auto 0}
 .rsvp-art.reveal{transition:opacity 1.4s ease,transform 1.4s ease}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-10px) rotate(1.5deg)}}
+@keyframes float-hover{0%,100%{transform:translateY(-6px) rotate(-3deg)}50%{transform:translateY(-22px) rotate(3deg)}}
+.rsvp-art.show{animation:float 4.5s ease-in-out infinite}
+@media(hover:hover){.rsvp-art.show:hover{animation:float-hover 1.8s ease-in-out infinite}}
 .venue-art{display:block;margin:0 auto 1.6rem;width:min(100%,480px);height:auto}
 
 /* FAQ: question in the heading font, answer drops down in the body font */
 .faq{margin:1.2rem 0 0;text-align:left}
 .faq details{border-bottom:1px solid var(--line)}
 .faq details:first-child{border-top:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;position:relative;padding:1.1rem 2.6rem 1.1rem .2rem;font-weight:700;font-size:1rem;line-height:1.4}
+.faq summary{list-style:none;cursor:pointer;position:relative;padding:1.1rem 2.6rem 1.1rem .2rem;font-weight:400;font-style:italic;font-size:1.08rem;line-height:1.4}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";position:absolute;right:.3rem;top:50%;transform:translateY(-50%);font-weight:400;font-size:1.6rem;letter-spacing:0}
 .faq details[open] summary::after{content:"\2013"}
@@ -143,7 +150,7 @@ textarea{min-height:6rem}
 .page.wide{max-width:70rem}
 .wherewhen{display:grid;gap:4.5rem}
 .wwcol h2{margin:0 0 1.5rem;font-size:1.5rem;letter-spacing:.2em}
-.wwcol .big{margin:0 0 1.6rem;font-family:var(--head);font-weight:400;text-transform:uppercase;font-size:clamp(1.8rem,7.2vw,3rem);line-height:1.2;letter-spacing:.02em;text-wrap:balance}
+.wwcol .big{margin:0 0 1.6rem;font-family:var(--head);font-weight:400;text-transform:uppercase;font-size:clamp(1.65rem,6.5vw,2.7rem);line-height:1.2;letter-spacing:.02em;text-wrap:balance}
 .wwcol .mid{margin:0;font-size:clamp(1.05rem,3.6vw,1.3rem);line-height:1.7;letter-spacing:.04em}
 .wherewhen+.venue-art{margin-top:4.5rem}
 @media(min-width:860px){
