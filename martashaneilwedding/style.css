@@ -90,7 +90,7 @@ textarea{min-height:6rem}
 .fold-art{position:relative;flex:1 1 0;min-height:0;width:100%}
 .fold-art img{position:absolute;top:1.2rem;left:0;right:0;margin:0 auto;display:block;height:calc(100% - 2.4rem);width:auto;max-width:70%;object-fit:contain;animation:flower-rise 1.7s cubic-bezier(.3,1.15,.45,1) .5s backwards}
 /* wide screens: a smaller flower that stands on the edge of the dark block */
-@media(min-width:900px){.fold .arrow{display:none}.fold-art img{top:auto;bottom:-3rem;height:min(calc(100% + 1.8rem),340px);max-width:none}}
+@media(min-width:900px){.fold .arrow{display:none}.fold-art img{top:auto;bottom:-1rem;height:min(calc(100% - .2rem),340px);max-width:none}}
 @keyframes flower-rise{0%{opacity:0;transform:translateY(160px)}25%{opacity:1}100%{opacity:1;transform:none}}
 .venue-art.reveal{transition:opacity 1.4s ease,transform 1.4s ease}
 .where p{margin:.2rem 0}
